@@ -1,14 +1,75 @@
-import { LogoIcon } from '@/components/logo'
+'use client';
+
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useState, FormEvent } from 'react'
 
-export default function LoginPage() {
+export default function SignUpPage() {
+    const router = useRouter();
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [role, setRole] = useState<'learner' | 'employer' | 'provider' | 'admin'>('learner');
+
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setError('');
+        setLoading(true);
+
+        const formData = new FormData(e.currentTarget);
+        
+        const userData: any = {
+            firstName: formData.get('firstname') as string,
+            lastName: formData.get('lastname') as string,
+            email: formData.get('email') as string,
+            password: formData.get('pwd') as string,
+            role: formData.get('role') as string,
+            phone: formData.get('phone') as string,
+        };
+
+        // Add role-specific fields
+        if (role === 'employer' || role === 'provider') {
+            userData.organization = formData.get('organization') as string;
+        }
+        if (role === 'employer') {
+            userData.designation = formData.get('designation') as string;
+        }
+        if (role === 'provider') {
+            userData.providerType = formData.get('providerType') as string;
+        }
+
+        try {
+            const response = await fetch('/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userData),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                // Store token and user data
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                
+                // Redirect to role-based dashboard
+                router.push(`/dashboard/${data.user.role}`);
+            } else {
+                setError(data.error || 'Registration failed. Please try again.');
+            }
+        } catch (err) {
+            setError('Network error. Please check your connection.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <section className="flex min-h-screen bg-zinc-50 px-4 py-16 md:py-32 dark:bg-transparent">
             <form
-                action=""
+                onSubmit={handleSubmit}
                 className="bg-card m-auto h-fit w-full max-w-sm rounded-[calc(var(--radius)+.125rem)] border p-0.5 shadow-md dark:[--color-muted:var(--color-zinc-900)]">
                 <div className="p-8 pb-6">
                     <div>
@@ -20,6 +81,12 @@ export default function LoginPage() {
                         <h1 className="mb-1 mt-4 text-xl font-semibold">Create Your Account</h1>
                         <p className="text-sm">Welcome! Start building your credential portfolio</p>
                     </div>
+
+                    {error && (
+                        <div className="mt-4 rounded-md bg-red-50 border border-red-200 p-3">
+                            <p className="text-sm text-red-800">{error}</p>
+                        </div>
+                    )}
 
                     <div className="mt-6 grid grid-cols-2 gap-3">
                         <Button
@@ -73,31 +140,53 @@ export default function LoginPage() {
                     <hr className="my-4 border-dashed" />
 
                     <div className="space-y-5">
+                        <div className="space-y-2">
+                            <Label
+                                htmlFor="role"
+                                className="block text-sm">
+                                I am a
+                            </Label>
+                            <select
+                                name="role"
+                                id="role"
+                                required
+                                value={role}
+                                onChange={(e) => setRole(e.target.value as any)}
+                                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                <option value="learner">Learner (Build my portfolio)</option>
+                                <option value="employer">Employer (Verify credentials)</option>
+                                <option value="provider">Provider (Issue credentials)</option>
+                                <option value="admin">Admin (Platform management)</option>
+                            </select>
+                        </div>
+
                         <div className="grid grid-cols-2 gap-3">
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="firstname"
                                     className="block text-sm">
-                                    Firstname
+                                    First Name
                                 </Label>
                                 <Input
                                     type="text"
                                     required
                                     name="firstname"
                                     id="firstname"
+                                    autoComplete="given-name"
                                 />
                             </div>
                             <div className="space-y-2">
                                 <Label
                                     htmlFor="lastname"
                                     className="block text-sm">
-                                    Lastname
+                                    Last Name
                                 </Label>
                                 <Input
                                     type="text"
                                     required
                                     name="lastname"
                                     id="lastname"
+                                    autoComplete="family-name"
                                 />
                             </div>
                         </div>
@@ -106,13 +195,82 @@ export default function LoginPage() {
                             <Label
                                 htmlFor="email"
                                 className="block text-sm">
-                                Username
+                                Email Address
                             </Label>
                             <Input
                                 type="email"
                                 required
                                 name="email"
                                 id="email"
+                                autoComplete="email"
+                            />
+                        </div>
+
+                        {(role === 'employer' || role === 'provider') && (
+                            <div className="space-y-2">
+                                <Label
+                                    htmlFor="organization"
+                                    className="block text-sm">
+                                    {role === 'employer' ? 'Company Name' : 'Institution Name'}
+                                </Label>
+                                <Input
+                                    type="text"
+                                    required
+                                    name="organization"
+                                    id="organization"
+                                    autoComplete="organization"
+                                />
+                            </div>
+                        )}
+
+                        {role === 'employer' && (
+                            <div className="space-y-2">
+                                <Label
+                                    htmlFor="designation"
+                                    className="block text-sm">
+                                    Your Position
+                                </Label>
+                                <Input
+                                    type="text"
+                                    name="designation"
+                                    id="designation"
+                                    autoComplete="organization-title"
+                                />
+                            </div>
+                        )}
+
+                        {role === 'provider' && (
+                            <div className="space-y-2">
+                                <Label
+                                    htmlFor="providerType"
+                                    className="block text-sm">
+                                    Provider Type
+                                </Label>
+                                <select
+                                    name="providerType"
+                                    id="providerType"
+                                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                    <option value="University">University</option>
+                                    <option value="Training Institute">Training Institute</option>
+                                    <option value="Online Platform">Online Platform</option>
+                                    <option value="Certification Body">Certification Body</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        )}
+
+                        <div className="space-y-2">
+                            <Label
+                                htmlFor="phone"
+                                className="block text-sm">
+                                Phone Number (Optional)
+                            </Label>
+                            <Input
+                                type="tel"
+                                name="phone"
+                                id="phone"
+                                placeholder="+91-9876543210"
+                                autoComplete="tel"
                             />
                         </div>
 
@@ -127,11 +285,19 @@ export default function LoginPage() {
                                 required
                                 name="pwd"
                                 id="pwd"
+                                minLength={8}
+                                autoComplete="new-password"
                                 className="input sz-md variant-mixed"
                             />
+                            <p className="text-xs text-muted-foreground">Must be at least 8 characters</p>
                         </div>
 
-                        <Button className="w-full">Continue</Button>
+                        <Button 
+                            type="submit" 
+                            className="w-full"
+                            disabled={loading}>
+                            {loading ? 'Creating Account...' : 'Create Account'}
+                        </Button>
                     </div>
                 </div>
 

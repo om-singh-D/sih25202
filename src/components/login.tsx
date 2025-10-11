@@ -1,14 +1,57 @@
-import { LogoIcon } from '@/components/logo'
+'use client';
+
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useState, FormEvent } from 'react'
 
 export default function LoginPage() {
+    const router = useRouter();
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setError('');
+        setLoading(true);
+
+        const formData = new FormData(e.currentTarget);
+        
+        try {
+            const response = await fetch('/api/auth/signin', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: formData.get('email') as string,
+                    password: formData.get('pwd') as string,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                // Store token and user data
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                
+                // Redirect to role-based dashboard
+                router.push(`/dashboard/${data.user.role}`);
+            } else {
+                setError(data.error || 'Login failed. Please check your credentials.');
+            }
+        } catch (err) {
+            setError('Network error. Please check your connection.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <section className="flex min-h-screen bg-zinc-50 px-4 py-16 md:py-32 dark:bg-transparent">
             <form
-                action=""
+                onSubmit={handleSubmit}
                 className="bg-card m-auto h-fit w-full max-w-sm rounded-[calc(var(--radius)+.125rem)] border p-0.5 shadow-md dark:[--color-muted:var(--color-zinc-900)]">
                 <div className="p-8 pb-6">
                     <div>
@@ -20,6 +63,12 @@ export default function LoginPage() {
                         <h1 className="mb-1 mt-4 text-xl font-semibold">Sign In to Your Account</h1>
                         <p className="text-sm">Welcome back! Access your credential portfolio</p>
                     </div>
+
+                    {error && (
+                        <div className="mt-4 rounded-md bg-red-50 border border-red-200 p-3">
+                            <p className="text-sm text-red-800">{error}</p>
+                        </div>
+                    )}
 
                     <div className="mt-6 grid grid-cols-2 gap-3">
                         <Button
@@ -77,13 +126,14 @@ export default function LoginPage() {
                             <Label
                                 htmlFor="email"
                                 className="block text-sm">
-                                Username
+                                Email Address
                             </Label>
                             <Input
                                 type="email"
                                 required
                                 name="email"
                                 id="email"
+                                autoComplete="email"
                             />
                         </div>
 
@@ -110,11 +160,17 @@ export default function LoginPage() {
                                 required
                                 name="pwd"
                                 id="pwd"
+                                autoComplete="current-password"
                                 className="input sz-md variant-mixed"
                             />
                         </div>
 
-                        <Button className="w-full">Sign In</Button>
+                        <Button 
+                            type="submit" 
+                            className="w-full"
+                            disabled={loading}>
+                            {loading ? 'Signing In...' : 'Sign In'}
+                        </Button>
                     </div>
                 </div>
 
