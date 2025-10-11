@@ -419,7 +419,7 @@ Update your signup form to include role selection:
 
 Ensure `.env.local` contains:
 ```env
-DATABASE_URL="mongodb+srv://omkumar20161718:root@cluster0.oblcbgu.mongodb.net/certione?retryWrites=true&w=majority&appName=Cluster0"
+DATABASE_URL="mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/certione?retryWrites=true&w=majority&appName=Cluster0"
 JWT_SECRET="your-secret-key-here"
 JWT_EXPIRES_IN="7d"
 APP_URL="http://localhost:3000"

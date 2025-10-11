@@ -358,10 +358,10 @@ curl -X GET http://localhost:3000/api/auth/me \
 
 ```env
 # Database
-DATABASE_URL="mongodb+srv://omkumar20161718:root@cluster0.oblcbgu.mongodb.net/certione?retryWrites=true&w=majority&appName=Cluster0"
+DATABASE_URL="mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/certione?retryWrites=true&w=majority&appName=Cluster0"
 
 # JWT
-JWT_SECRET="abf145eec24821a3224bfb9b65abf87e0c12ed7f06d21effea2bfb53a08296aa16239fd73d483834df3c156f8310232b465e734934c146795a5a4fc7d247484d"
+JWT_SECRET="your-generated-secret-key-here"
 JWT_EXPIRES_IN="7d"
 
 # NextAuth
