@@ -94,7 +94,8 @@ export default function LearnerDashboard() {
               <Award className="w-8 h-8 text-blue-600" />
               <h3 className="text-sm font-medium text-gray-600">Total Credentials</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">12</p>
+            <p className="text-sm text-green-600 mt-1">+3 this month</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -102,7 +103,8 @@ export default function LearnerDashboard() {
               <Link2 className="w-8 h-8 text-green-600" />
               <h3 className="text-sm font-medium text-gray-600">Connected Platforms</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">5</p>
+            <p className="text-sm text-gray-500 mt-1">Udemy, Coursera, NPTEL</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -110,7 +112,32 @@ export default function LearnerDashboard() {
               <TrendingUp className="w-8 h-8 text-purple-600" />
               <h3 className="text-sm font-medium text-gray-600">Learning Progress</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0%</p>
+            <p className="text-3xl font-bold text-gray-900">68%</p>
+            <p className="text-sm text-purple-600 mt-1">On track for Q4 goals</p>
+          </div>
+        </div>
+
+        {/* Recent Credentials */}
+        <div className="mb-8 bg-white rounded-lg border p-6">
+          <h3 className="text-lg font-semibold mb-4">Recent Credentials</h3>
+          <div className="space-y-4">
+            {[
+              { name: 'Full Stack Web Development', issuer: 'Udemy', date: 'Oct 5, 2025', level: 'NSQF Level 6' },
+              { name: 'Data Science with Python', issuer: 'Coursera', date: 'Sep 28, 2025', level: 'NSQF Level 7' },
+              { name: 'Digital Marketing Fundamentals', issuer: 'Google Digital Unlocked', date: 'Sep 15, 2025', level: 'NSQF Level 5' },
+              { name: 'Cloud Computing Basics', issuer: 'NPTEL', date: 'Aug 30, 2025', level: 'NSQF Level 6' }
+            ].map((cred, idx) => (
+              <div key={idx} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                <div className="flex items-start gap-3">
+                  <Award className="w-5 h-5 text-blue-600 mt-1" />
+                  <div>
+                    <p className="font-medium">{cred.name}</p>
+                    <p className="text-sm text-gray-600">{cred.issuer} • {cred.date}</p>
+                  </div>
+                </div>
+                <span className="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full">{cred.level}</span>
+              </div>
+            ))}
           </div>
         </div>
 

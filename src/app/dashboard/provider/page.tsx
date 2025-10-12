@@ -103,7 +103,8 @@ export default function ProviderDashboard() {
               <Award className="w-8 h-8 text-blue-600" />
               <h3 className="text-sm font-medium text-gray-600">Credentials Issued</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">1,247</p>
+            <p className="text-sm text-blue-600 mt-1">+87 this month</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -111,7 +112,8 @@ export default function ProviderDashboard() {
               <Users className="w-8 h-8 text-green-600" />
               <h3 className="text-sm font-medium text-gray-600">Enrollments</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">3,456</p>
+            <p className="text-sm text-green-600 mt-1">245 active learners</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -119,7 +121,33 @@ export default function ProviderDashboard() {
               <FileCheck className="w-8 h-8 text-purple-600" />
               <h3 className="text-sm font-medium text-gray-600">Verifications</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">892</p>
+            <p className="text-sm text-purple-600 mt-1">15 pending requests</p>
+          </div>
+        </div>
+
+        {/* Recent Credentials Issued */}
+        <div className="mb-8 bg-white rounded-lg border p-6">
+          <h3 className="text-lg font-semibold mb-4">Recently Issued Credentials</h3>
+          <div className="space-y-4">
+            {[
+              { learner: 'Rajesh Verma', course: 'Advanced JavaScript Programming', level: 'NSQF Level 6', date: 'Oct 11, 2025', id: 'CRD-2025-10342' },
+              { learner: 'Anita Singh', course: 'Digital Marketing Mastery', level: 'NSQF Level 5', date: 'Oct 10, 2025', id: 'CRD-2025-10341' },
+              { learner: 'Vikram Mehta', course: 'Data Science Fundamentals', level: 'NSQF Level 7', date: 'Oct 9, 2025', id: 'CRD-2025-10340' },
+              { learner: 'Deepa Nair', course: 'UI/UX Design Essentials', level: 'NSQF Level 5', date: 'Oct 8, 2025', id: 'CRD-2025-10339' }
+            ].map((credential, idx) => (
+              <div key={idx} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                <div className="flex items-start gap-3">
+                  <Award className="w-5 h-5 text-blue-600 mt-1" />
+                  <div>
+                    <p className="font-medium">{credential.learner}</p>
+                    <p className="text-sm text-gray-600">{credential.course}</p>
+                    <p className="text-xs text-gray-500 mt-1">{credential.id} • {credential.date}</p>
+                  </div>
+                </div>
+                <span className="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full">{credential.level}</span>
+              </div>
+            ))}
           </div>
         </div>
 

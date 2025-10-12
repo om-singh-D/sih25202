@@ -84,7 +84,8 @@ export default function EmployerDashboard() {
               <Search className="w-8 h-8 text-blue-600" />
               <h3 className="text-sm font-medium text-gray-600">Searches</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">156</p>
+            <p className="text-sm text-blue-600 mt-1">24 this week</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -92,7 +93,8 @@ export default function EmployerDashboard() {
               <FileCheck className="w-8 h-8 text-green-600" />
               <h3 className="text-sm font-medium text-gray-600">Verifications</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">89</p>
+            <p className="text-sm text-green-600 mt-1">12 pending</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -100,7 +102,39 @@ export default function EmployerDashboard() {
               <Users className="w-8 h-8 text-purple-600" />
               <h3 className="text-sm font-medium text-gray-600">Candidates</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">342</p>
+            <p className="text-sm text-purple-600 mt-1">47 shortlisted</p>
+          </div>
+        </div>
+
+        {/* Recent Verifications */}
+        <div className="mb-8 bg-white rounded-lg border p-6">
+          <h3 className="text-lg font-semibold mb-4">Recent Verifications</h3>
+          <div className="space-y-4">
+            {[
+              { candidate: 'Rahul Sharma', credential: 'AWS Cloud Practitioner', issuer: 'Amazon Web Services', date: 'Oct 10, 2025', status: 'verified' },
+              { candidate: 'Priya Patel', credential: 'Digital Marketing Professional', issuer: 'Google', date: 'Oct 9, 2025', status: 'verified' },
+              { candidate: 'Amit Kumar', credential: 'Full Stack Development', issuer: 'Udemy', date: 'Oct 8, 2025', status: 'pending' },
+              { candidate: 'Sneha Reddy', credential: 'Data Analytics Certification', issuer: 'Coursera', date: 'Oct 7, 2025', status: 'verified' }
+            ].map((verification, idx) => (
+              <div key={idx} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                <div className="flex items-start gap-3">
+                  <FileCheck className="w-5 h-5 text-blue-600 mt-1" />
+                  <div>
+                    <p className="font-medium">{verification.candidate}</p>
+                    <p className="text-sm text-gray-600">{verification.credential} • {verification.issuer}</p>
+                    <p className="text-xs text-gray-500 mt-1">{verification.date}</p>
+                  </div>
+                </div>
+                <span className={`text-xs px-3 py-1 rounded-full ${
+                  verification.status === 'verified' 
+                    ? 'bg-green-100 text-green-800' 
+                    : 'bg-yellow-100 text-yellow-800'
+                }`}>
+                  {verification.status}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 

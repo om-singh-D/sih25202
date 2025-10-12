@@ -84,7 +84,8 @@ export default function AdminDashboard() {
               <Users className="w-8 h-8 text-blue-600" />
               <h3 className="text-sm font-medium text-gray-600">Total Users</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">15,247</p>
+            <p className="text-sm text-green-600 mt-1">+342 this week</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -92,7 +93,8 @@ export default function AdminDashboard() {
               <ShieldCheck className="w-8 h-8 text-green-600" />
               <h3 className="text-sm font-medium text-gray-600">Accredited Providers</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">89</p>
+            <p className="text-sm text-blue-600 mt-1">12 pending review</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -100,7 +102,8 @@ export default function AdminDashboard() {
               <FileCheck className="w-8 h-8 text-purple-600" />
               <h3 className="text-sm font-medium text-gray-600">Credentials Issued</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">43,892</p>
+            <p className="text-sm text-purple-600 mt-1">+1,234 this month</p>
           </div>
 
           <div className="bg-white rounded-lg border p-6">
@@ -108,7 +111,37 @@ export default function AdminDashboard() {
               <AlertCircle className="w-8 h-8 text-orange-600" />
               <h3 className="text-sm font-medium text-gray-600">Pending Reviews</h3>
             </div>
-            <p className="text-3xl font-bold text-gray-900">0</p>
+            <p className="text-3xl font-bold text-gray-900">27</p>
+            <p className="text-sm text-orange-600 mt-1">Requires attention</p>
+          </div>
+        </div>
+
+        {/* Recent Activities */}
+        <div className="mb-8 bg-white rounded-lg border p-6">
+          <h3 className="text-lg font-semibold mb-4">Recent Activities</h3>
+          <div className="space-y-4">
+            {[
+              { action: 'New provider accreditation request', entity: 'IIT Bombay - Continuing Education', time: '2 hours ago', status: 'pending' },
+              { action: 'Credential audit completed', entity: 'NSDC Training Partner Network', time: '5 hours ago', status: 'completed' },
+              { action: 'Provider approved', entity: 'Coursera India', time: '1 day ago', status: 'approved' },
+              { action: 'Compliance report generated', entity: 'Q3 2025 Platform Analytics', time: '2 days ago', status: 'completed' },
+              { action: 'User milestone reached', entity: '15,000 registered learners', time: '3 days ago', status: 'info' }
+            ].map((activity, idx) => (
+              <div key={idx} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                <div className="flex items-start gap-3">
+                  <div className={`w-2 h-2 rounded-full mt-2 ${
+                    activity.status === 'pending' ? 'bg-orange-500' :
+                    activity.status === 'approved' ? 'bg-green-500' :
+                    activity.status === 'completed' ? 'bg-blue-500' : 'bg-gray-500'
+                  }`} />
+                  <div>
+                    <p className="font-medium">{activity.action}</p>
+                    <p className="text-sm text-gray-600">{activity.entity}</p>
+                  </div>
+                </div>
+                <span className="text-xs text-gray-500">{activity.time}</span>
+              </div>
+            ))}
           </div>
         </div>
 
