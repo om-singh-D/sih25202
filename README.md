@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Background
+With the rapid adoption of short-term, modular, and stackable learning opportunities, micro-credentials have emerged as a flexible way for learners to acquire specific skills. Numerous training providers, universities, online platforms, and skilling bodies offer micro-credentials across diverse domains. However, learners face challenges in managing fragmented certificates and credentials, as there is no unified system to consolidate them into a single profile.
 
-## Getting Started
+This fragmentation makes it difficult for employers, regulators, and learners themselves to get a holistic view of acquired skills. A centralized aggregator platform that collects, validates, and organizes micro-credentials into a unified learner profile can greatly improve recognition, employability, and lifelong learning.
 
-First, run the development server:
+NCVET, as the national regulator, aims to facilitate such a system to ensure micro-credentials are interoperable, stackable, and aligned with the National Skills Qualifications Framework (NSQF).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Description
+The challenge is to design and develop a Micro-Credential Aggregator Platform that can:
+Collect and integrate micro-credentials issued by multiple training providers, universities, and online platforms.
+Create a unified learner profile showing all acquired micro-credentials.
+Enable validation of credentials through trusted sources (e.g., NCVET-recognized bodies, blockchain-based verification).
+Support stackability by mapping micro-credentials with NSQF levels and pathways.
+Allow employers and institutions to easily access and verify learner skill profiles.
+Provide multilingual, inclusive, and accessible features for diverse learners.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This solution will act as a digital portfolio of skills for learners, strengthening the credibility of micro-credentials and helping industry recognize them.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Expected Solution
+A centralized digital platform to aggregate and display micro-credentials.
+APIs for integration with credential-issuing institutions (universities, training providers, edtech platforms).
+A learner dashboard that provides a holistic view of all credentials in one place.
+Verification mechanisms (blockchain/DigiLocker/Skill India Digital integration).
+Employer portal to validate and recognize learner profiles.
+Scalable, secure, and compliant architecture to handle large volumes of users.
+Alignment with NSQF to enable stackable and credit-linked qualifications.
