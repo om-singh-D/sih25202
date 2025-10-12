@@ -57,11 +57,11 @@ export async function POST(request: NextRequest) {
     const resetUrl = `${process.env.APP_URL}/reset-password?token=${resetToken}`;
     // await sendEmail({
     //   to: email,
-    //   subject: 'CertiOne - Password Reset Request',
+    //   subject: 'PramanSetu - Password Reset Request',
     //   html: `
     //     <h2>Password Reset Request</h2>
     //     <p>Hi ${user.firstName},</p>
-    //     <p>You requested a password reset for your CertiOne account.</p>
+    //     <p>You requested a password reset for your PramanSetu account.</p>
     //     <p>Click this <a href="${resetUrl}">link</a> to reset your password.</p>
     //     <p>This link will expire in 1 hour.</p>
     //     <p>If you didn't request this, please ignore this email and your password will remain unchanged.</p>

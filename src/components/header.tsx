@@ -26,7 +26,7 @@ export const HeroHeader = () => {
                                 href="/"
                                 aria-label="home"
                                 className="flex items-center space-x-2">
-                                <span className="text-2xl font-bold text-blue-600">CertiOne</span>
+                                <span className="text-2xl font-bold text-blue-600">PramanSetu</span>
                             </Link>
 
                             <button

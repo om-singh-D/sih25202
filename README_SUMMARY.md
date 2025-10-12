@@ -1,8 +1,8 @@
-# ✅ CertiOne Authentication System - Complete Implementation
+# ✅ PramanSetu Authentication System - Complete Implementation
 
 ## 🎉 What's Been Built
 
-Your **CertiOne** micro-credential aggregator platform now has a fully functional **4-role authentication system** integrated with **MongoDB Atlas** and ready for your complete app flow!
+Your **PramanSetu** micro-credential aggregator platform now has a fully functional **4-role authentication system** integrated with **MongoDB Atlas** and ready for your complete app flow!
 
 ---
 
@@ -358,7 +358,7 @@ curl -X GET http://localhost:3000/api/auth/me \
 
 ```env
 # Database
-DATABASE_URL="mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/certione?retryWrites=true&w=majority&appName=Cluster0"
+DATABASE_URL="mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/pramansetu?retryWrites=true&w=majority&appName=Cluster0"
 
 # JWT
 JWT_SECRET="your-generated-secret-key-here"
@@ -381,7 +381,7 @@ MICROSOFT_CLIENT_ID="your-microsoft-client-id"
 MICROSOFT_CLIENT_SECRET="your-microsoft-client-secret"
 
 # App
-APP_NAME="CertiOne"
+APP_NAME="PramanSetu"
 APP_URL="http://localhost:3000"
 ```
 
@@ -624,7 +624,7 @@ Create separate dashboard pages:
 
 ## ✅ Summary
 
-🎉 **Congratulations!** Your CertiOne platform now has:
+🎉 **Congratulations!** Your PramanSetu platform now has:
 
 ✅ **Complete 4-role authentication system**
 - Learner (skill portfolio builders)
@@ -656,7 +656,7 @@ Create separate dashboard pages:
 
 ---
 
-**🚀 Start building your frontend integration and bring CertiOne to life!**
+**🚀 Start building your frontend integration and bring PramanSetu to life!**
 
 For any questions, refer to the documentation files or test the API using the `TESTING_GUIDE.md`.
 

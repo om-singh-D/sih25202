@@ -58,7 +58,7 @@ export default function LoginPage() {
                         <Link
                             href="/"
                             aria-label="go home">
-                            <span className="text-2xl font-bold text-blue-600">CertiOne</span>
+                            <span className="text-2xl font-bold text-blue-600">PramanSetu</span>
                         </Link>
                         <h1 className="mb-1 mt-4 text-xl font-semibold">Sign In to Your Account</h1>
                         <p className="text-sm">Welcome back! Access your credential portfolio</p>

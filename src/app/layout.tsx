@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CertiOne - Your Unified Digital Skill Portfolio",
+  title: "PramanSetu - Your Unified Digital Skill Portfolio",
   description: "Aggregate all your micro-credentials in one secure place, aligned with India's National Skills Qualifications Framework (NSQF)",
 };
 

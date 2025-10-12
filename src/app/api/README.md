@@ -1,6 +1,6 @@
-# CertiOne Authentication API
+# PramanSetu Authentication API
 
-This folder contains the authentication API routes for CertiOne.
+This folder contains the authentication API routes for PramanSetu.
 
 ## Available Endpoints
 

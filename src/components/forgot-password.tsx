@@ -15,7 +15,7 @@ export default function ForgotPasswordPage() {
                         <Link
                             href="/"
                             aria-label="go home">
-                            <span className="text-2xl font-bold text-blue-600">CertiOne</span>
+                            <span className="text-2xl font-bold text-blue-600">PramanSetu</span>
                         </Link>
                         <h1 className="mb-1 mt-4 text-xl font-semibold">Recover Password</h1>
                         <p className="text-sm">Enter your email to receive a reset link</p>

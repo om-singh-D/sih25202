@@ -36,7 +36,7 @@ export default function FooterSection() {
                     href="/"
                     aria-label="go home"
                     className="mx-auto block size-fit">
-                    <span className="text-3xl font-bold text-blue-600">CertiOne</span>
+                    <span className="text-3xl font-bold text-blue-600">PramanSetu</span>
                 </Link>
 
                 <div className="my-8 flex flex-wrap justify-center gap-6 text-sm">
