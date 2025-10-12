@@ -406,7 +406,7 @@ curl -X POST http://localhost:3000/api/auth/signin \
 ### Check Users Collection
 ```bash
 # Open MongoDB Compass or use MongoDB shell
-# Connection string: mongodb+srv://omkumar20161718:root@cluster0.oblcbgu.mongodb.net/pramansetu
+# Connection string: mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/pramansetu
 
 # Query all users
 db.users.find().pretty()
